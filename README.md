@@ -1,20 +1,47 @@
+<div align="center">
+
+<img src="assets/logo.svg" width="128" alt="justCNC logo: a mill cutting through wood">
+
 # justCNC
 
-justCNC turns STL reliefs, drawings and text into G-code for 3-axis CNC routers. It is a native desktop app for Mac and Linux, written in Rust.
+**From an STL to finished G-code, on Mac and Linux.**<br>
+Reliefs, pockets, cut-outs and V-carving for 3-axis CNC routers, on both sides of the block.
 
-It was made for jobs like a mountain relief with an engraving on the back: face the block, engrave one side, turn it over, rough and finish the other.
+[![Build](https://github.com/cdorfer/justCNC/actions/workflows/build.yml/badge.svg)](https://github.com/cdorfer/justCNC/actions/workflows/build.yml)
+[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-e2a052)](LICENSE)
+![Runs on macOS and Linux](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Linux-4b5a5e)
+![Made with Rust](https://img.shields.io/badge/made%20with-Rust-4b5a5e)
+
+[Get it](#get-it) · [Use it](#use-it) · [Before cutting wood](#before-cutting-wood) · [Shortcomings](#shortcomings)
+
+<img src="docs/simulation.gif" width="760" alt="Simulation: the back is engraved, the block is turned over, and a mountain is roughed and finished">
+
+*One hour of milling in a few seconds: engrave the back, turn the block over, rough and finish the front.*
+
+</div>
 
 > **Early version.** It has been tested in simulation, but its G-code has not been confirmed on a real machine, and the Mac version has not been tried on a real Mac. Please read [Shortcomings](#shortcomings) and [Before cutting wood](#before-cutting-wood) first.
 
 ## What it does
 
-- **Both sides of the block:** size, material, zero point for each side, and how the block is turned over.
-- **Input:** STL models, SVG drawings, text in any installed font, rectangles and circles.
-- **Toolpaths:** facing, 3D roughing, 3D finishing, pockets, cut-outs with holding tabs, and V-carving.
-- **Simulation:** plays the whole job, shows the material that is left and compares it with the STL.
-- **Checks:** warns about cuts that are too deep, thin spots between front and back, and start depths that are not true.
-- **G-code:** output for SMC5D-P32, GRBL and LinuxCNC/Mach, with a viewer that sorts, filters and edits lines.
-- **Tool library** with own cutting values for each material. The interface is in English and German.
+justCNC is a native desktop app written in Rust. It was made for jobs like a mountain relief with an engraving on the back.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/design.png" alt="A mountain STL inside the block"><br><b>See the model in the block.</b> Add STLs, SVGs, text and shapes to either side. Set the size, the material and the zero point for each side.</td>
+<td width="50%"><img src="docs/toolpaths.png" alt="Roughing toolpath over the mountain with its options"><br><b>Toolpaths with the options you need.</b> Facing, 3D roughing and finishing, pockets, cut-outs with tabs, V-carving. As lines, crosswise or rings.</td>
+</tr>
+<tr>
+<td><img src="docs/back.png" alt="V-carved inscription on the back of the block"><br><b>Both sides of the block.</b> Turn it over with the mouse. justCNC warns if front and back come too close.</td>
+<td><img src="docs/gcode.png" alt="G-code next to the block with the selected position marked"><br><b>Look into the G-code.</b> Sort and filter lines by X, Y and Z, see each position on the block, and edit lines after a warning.</td>
+</tr>
+</table>
+
+- **Simulation** of the whole job in machine time, compared with the STL.
+- **Checks** for cuts that are too deep, thin spots, and start depths that are not true.
+- **Output** for SMC5D-P32, GRBL and LinuxCNC/Mach.
+- **Tool library** with own cutting values for each material.
+- **Languages:** English and German.
 
 ## Get it
 
@@ -111,6 +138,8 @@ Keep a hand on the emergency stop. The app does not know your machine, your clam
 
 `cargo test --release` checks toolpaths, G-code and the interface. It needs the DejaVu fonts and a graphics driver; a software driver is enough, but slow.
 One test compares with real jobs from another program. Those files are private, and the test is skipped without them.
+
+The pictures above come from the real app, with a computed mountain: `JUSTCNC_PICTURES=folder cargo test --release --test pictures -- --ignored`.
 
 ## License
 
