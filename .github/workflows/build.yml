@@ -1,0 +1,62 @@
+# Builds justCNC for Mac and Linux. Download the results from the run's page, under "Artifacts".
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-22.04 # an old one, so the program also runs on older systems
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - name: Test toolpaths and G-code
+        run: cargo test --release --locked --test engine
+      - name: Check the list of library licenses
+        run: python3 licenses.py --check
+      - run: ./make-linux-package.sh
+      - uses: actions/upload-artifact@v5
+        with:
+          name: justCNC-linux
+          path: target/justCNC-linux-*.tar.gz
+          if-no-files-found: error
+
+  mac:
+    name: Mac
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: ./make-mac-app.sh --universal
+      - name: Check and pack
+        run: |
+          codesign --verify --deep --strict target/justCNC.app
+          test -s target/justCNC.app/Contents/Resources/THIRD-PARTY-LICENSES.txt
+          lipo target/justCNC.app/Contents/MacOS/justcnc -verify_arch arm64 x86_64
+          ditto -c -k --keepParent target/justCNC.app target/justCNC-mac.zip
+      - uses: actions/upload-artifact@v5
+        with:
+          name: justCNC-mac
+          path: target/justCNC-mac.zip
+          if-no-files-found: error
+
+  # Slow without a graphics card, so the packages do not wait for it.
+  window:
+    name: Window tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core mesa-vulkan-drivers
+      - run: cargo test --release --locked --test gui --test language --test settings

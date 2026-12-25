@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 824">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4649"/><stop offset="1" stop-color="#1a1f21"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b9ba1"/><stop offset=".3" stop-color="#f4f8f9"/><stop offset=".62" stop-color="#c3ced2"/><stop offset="1" stop-color="#74848a"/></linearGradient>
+<linearGradient id="groove" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f4c51"/><stop offset="1" stop-color="#59686e"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eda95a"/><stop offset="1" stop-color="#c47d33"/></linearGradient>
+<clipPath id="card"><rect width="824" height="824" rx="186"/></clipPath>
+<clipPath id="mill"><path d="M304 236 H520 V622 L506 640 H318 L304 622 Z"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="824" height="824" fill="url(#bg)"/>
+<path d="M0 640 H520 V424 H824 V824 H0 Z" fill="url(#wood)"/>
+<path d="M520 424 H824 V452 H520 Z" fill="#ffd596"/>
+<path d="M0 640 H520 V662 H0 Z" fill="#ffd596"/>
+<g fill="none" stroke="#a9682a" stroke-width="13" stroke-linecap="round" opacity=".55"><path d="M590 536 C660 520 730 548 824 528"/><path d="M590 618 C670 634 740 604 824 622"/><path d="M70 738 C220 716 420 764 600 732 S780 716 824 726"/></g>
+<rect x="332" y="-10" width="160" height="262" fill="url(#steel)"/>
+<g clip-path="url(#mill)"><rect x="300" y="230" width="224" height="420" fill="url(#steel)"/><path d="M300 223 C370 208 450 143 524 73 L524 129 C455 195 375 263 300 279 Z" fill="url(#groove)"/><path d="M300 335 C370 320 450 255 524 185 L524 241 C455 307 375 375 300 391 Z" fill="url(#groove)"/><path d="M300 447 C370 432 450 367 524 297 L524 353 C455 419 375 487 300 503 Z" fill="url(#groove)"/><path d="M300 559 C370 544 450 479 524 409 L524 465 C455 531 375 599 300 615 Z" fill="url(#groove)"/><path d="M300 671 C370 656 450 591 524 521 L524 577 C455 643 375 711 300 727 Z" fill="url(#groove)"/><path d="M300 783 C370 768 450 703 524 633 L524 689 C455 755 375 823 300 839 Z" fill="url(#groove)"/><path d="M300 895 C370 880 450 815 524 745 L524 801 C455 867 375 935 300 951 Z" fill="url(#groove)"/></g>
+<rect x="332" y="226" width="160" height="16" fill="#5b6a70" opacity=".7"/>
+<g fill="#eda95a"><path d="M236 560 C196 548 176 508 196 470 C206 502 226 520 262 524 Z"/><path d="M168 440 C130 440 104 412 106 376 C128 400 148 408 180 404 Z"/><path d="M248 420 C222 408 212 380 224 354 C234 378 246 388 270 392 Z"/></g>
+</g>
+</svg>

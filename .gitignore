@@ -1,0 +1,8 @@
+target/
+.DS_Store
+# Own jobs stay private. One test uses them when they are there.
+*.NC
+*.nc
+*.ngc
+*.stl
+*.justcnc
