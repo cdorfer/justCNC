@@ -45,9 +45,9 @@ justCNC is a native desktop app written in Rust. It was made for jobs like a mou
 
 ## Get it
 
-**Ready-made:** open the *Actions* tab on GitHub, choose the latest successful *Build* and download from *Artifacts*. This needs a GitHub login, and GitHub deletes the files after a while.
+**Ready-made:** download from the [latest release](https://github.com/cdorfer/justCNC/releases/latest).
 
-- **Mac** (macOS 12 or later, Apple and Intel processors): unpack `justCNC-mac.zip` and drag the app into Applications. It is not signed by a registered developer, so macOS blocks it at first. Allow it under *System Settings > Privacy & Security > Open Anyway*.
+- **Mac** (macOS 12 or later, Apple and Intel processors): open [`justCNC-mac.dmg`](https://github.com/cdorfer/justCNC/releases/latest/download/justCNC-mac.dmg) and drag the app into Applications. It is not signed by a registered developer, so macOS blocks it at first. Allow it under *System Settings > Privacy & Security > Open Anyway*.
 - **Linux** (64-bit Intel/AMD): unpack the `.tar.gz` and start `justcnc`. It needs a Vulkan or OpenGL driver.
 
 **Build it yourself:** install Rust from https://rustup.rs, then run `./make-mac-app.sh` on a Mac or `./make-linux-package.sh` on Linux. The result is in `target`.

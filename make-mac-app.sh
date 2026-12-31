@@ -18,6 +18,8 @@ else
   cargo build --release --locked --target-dir target
   PROGRAMS=(target/release/justcnc)
 fi
+VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+[ -n "$VERSION" ] || { echo "No version found in Cargo.toml."; exit 1; }
 APP="target/justCNC.app"
 rm -rf "$APP" # nothing left over from an earlier build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -31,7 +33,7 @@ done
 iconutil -c icns "$ICONS" -o "$APP/Contents/Resources/justCNC.icns"
 lipo -create "${PROGRAMS[@]}" -output "$APP/Contents/MacOS/justcnc"
 cp LICENSE THIRD-PARTY-LICENSES.txt "$APP/Contents/Resources/"
-cat > "$APP/Contents/Info.plist" <<'P'
+cat > "$APP/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -40,7 +42,7 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>justcnc</string>
 <key>CFBundleIconFile</key><string>justCNC</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleShortVersionString</key><string>$VERSION</string>
 <key>LSMinimumSystemVersion</key><string>12.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
